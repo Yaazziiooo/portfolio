@@ -1,0 +1,1156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+      content="Fuel The Cart – gameplay programming during Yasmin Adas's internship at Nebryx. Procedural puzzle generation in Unity and C#.">
+
+<title>Fuel The Cart | Nebryx – Yasmin Adas</title>
+
+<style>
+:root {
+    --bg: #0c0f10;
+    --panel: #151b1b;
+    --panel-light: #1b2421;
+    --line: #303c39;
+    --text: #f1f5f1;
+    --muted: #a4b3ad;
+    --accent: #b8ed80;
+    --max-width: 1140px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+a {
+    color: inherit;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h1, h2, h3 {
+    letter-spacing: -.035em;
+    line-height: 1.15;
+}
+
+.container {
+    width: min(calc(100% - 48px), var(--max-width));
+    margin-inline: auto;
+}
+
+/* NAVIGATION */
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.navigation {
+    min-height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.04em;
+}
+
+.brand span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover,
+.back-link:hover {
+    color: var(--accent);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 560px;
+    display: flex;
+    align-items: flex-end;
+    background:
+        radial-gradient(
+            circle at 73% 35%,
+            rgba(184,237,128,.14),
+            transparent 36%
+        ),
+        linear-gradient(
+            125deg,
+            #172e28,
+            #0c1618 55%,
+            #0c0f10
+        );
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border: 2px solid rgba(184,237,128,.14);
+    border-radius: 50%;
+    right: 7%;
+    top: 50px;
+    box-shadow:
+        0 0 0 42px rgba(184,237,128,.035),
+        0 0 0 90px rgba(184,237,128,.025);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 75px 0 86px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 54px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.eyebrow,
+.section-kicker {
+    color: var(--accent);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(56px, 10vw, 112px);
+    letter-spacing: -.08em;
+    line-height: 1.03;
+    margin: 16px 0 22px;
+}
+
+.hero-subtitle {
+    max-width: 720px;
+    color: #d3ded5;
+    font-size: clamp(20px, 3vw, 30px);
+    line-height: 1.4;
+    font-weight: 550;
+}
+
+.meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.meta span {
+    border: 1px solid #40564b;
+    color: #d5e0d9;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(15,27,22,.55);
+    font-size: 13px;
+}
+
+/* PROFESSIONAL RECOMMENDATIONS */
+
+.recommendations-section {
+    padding: 58px 0 76px;
+    border-top: 1px solid var(--line);
+}
+
+.recommendations-heading {
+    margin-bottom: 23px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+}
+
+.recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.recommendation-card {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    border: 1px solid #cdd7cb;
+    border-radius: 12px;
+    background: #f1f4ee;
+}
+
+.recommendation-card blockquote {
+    margin: 0 0 28px;
+    color: #1d2922;
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.6;
+    font-weight: 550;
+    letter-spacing: -.015em;
+}
+
+.recommendation-card footer {
+    margin-top: auto;
+    border-top: 1px solid #cdd7cb;
+    padding-top: 19px;
+}
+
+.recommendation-name {
+    display: block;
+    margin-bottom: 4px;
+    color: #203d2b;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.recommendation-role {
+    display: block;
+    color: #667568;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* CONTENT */
+
+main section.content-section {
+    padding: 80px 0;
+    border-top: 1px solid var(--line);
+}
+
+.section-head {
+    max-width: 830px;
+    margin-bottom: 32px;
+}
+
+.section-head h2 {
+    font-size: clamp(35px, 5vw, 53px);
+    letter-spacing: -.055em;
+    margin: 11px 0 15px;
+}
+
+.lead {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.lead strong {
+    color: var(--text);
+}
+
+/* GAMEPLAY LOOP */
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.workflow-item {
+    padding: 30px 28px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.workflow-number {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.workflow-item h3 {
+    font-size: 24px;
+    margin: 14px 0 8px;
+}
+
+.workflow-item p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.example {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    padding: 14px 19px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    color: #d6e5d6;
+    background: var(--panel);
+    font-size: 15px;
+}
+
+.example strong {
+    color: var(--accent);
+}
+
+/* CHALLENGE AND SOLUTION */
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.info-card {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 29px;
+}
+
+.info-card h3 {
+    font-size: 23px;
+    margin: 0 0 13px;
+}
+
+.info-card p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* RESULT */
+
+.result-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #d6e0d8;
+}
+
+.result-list li {
+    margin: 12px 0;
+}
+
+.result-list li::marker {
+    color: var(--accent);
+}
+
+/* GAMEPLAY VIDEO */
+
+.gameplay-video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #080b0c;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+/* CODE */
+
+.code-intro {
+    max-width: 830px;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.code-box {
+    overflow: hidden;
+    border: 1px solid #395048;
+    border-radius: 12px;
+    background: #111918;
+}
+
+.code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 21px;
+    color: var(--accent);
+    background: #1b2b25;
+    border-bottom: 1px solid #395048;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.code-box pre {
+    margin: 0;
+    padding: 25px 28px;
+    overflow-x: auto;
+    tab-size: 4;
+}
+
+.code-box code {
+    font: 13px/1.72 Consolas,
+          "Cascadia Code",
+          "Courier New",
+          monospace;
+    color: #e0e9e1;
+}
+
+.code-caption {
+    margin: 13px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* CONCLUSION */
+
+.conclusion {
+    background: linear-gradient(
+        135deg,
+        #172921,
+        #141c1a
+    );
+    border: 1px solid var(--line);
+    padding: 28px;
+    border-radius: 12px;
+}
+
+.conclusion p {
+    color: #d6e3d8;
+    margin-bottom: 0;
+}
+
+/* PREVIOUS AND NEXT PROJECTS */
+
+.project-navigation-section {
+    padding: 35px 0 90px;
+    border-top: 1px solid var(--line);
+}
+
+.project-navigation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.project-navigation-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel-light);
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.project-navigation-link:hover {
+    background: #25332a;
+    border-color: var(--accent);
+}
+
+.project-navigation-link.previous {
+    justify-content: flex-start;
+}
+
+.project-navigation-link.next {
+    text-align: right;
+}
+
+.project-navigation-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+.project-navigation-link strong {
+    display: block;
+    font-size: clamp(22px, 3vw, 34px);
+    line-height: 1.2;
+}
+
+.project-navigation-arrow {
+    flex-shrink: 0;
+    color: var(--accent);
+    font-size: 34px;
+    line-height: 1;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+/* ACCESSIBILITY */
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    .workflow,
+    .two-col,
+    .recommendations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 510px;
+    }
+
+    .hero-content {
+        padding: 55px 0 72px;
+    }
+
+    .hero::after {
+        right: -170px;
+    }
+
+    .navigation {
+        align-items: flex-start;
+        padding: 21px 0;
+        flex-direction: column;
+    }
+
+    main section.content-section {
+        padding: 60px 0;
+    }
+
+    .recommendations-section {
+        padding: 45px 0 58px;
+    }
+
+    .recommendation-card {
+        padding: 24px;
+    }
+
+    .code-box pre {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 650px) {
+    .project-navigation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-navigation-link {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .project-navigation-link {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="site-header">
+    <nav class="navigation container"
+         aria-label="Main navigation">
+
+        <a class="brand" href="index.html#home">
+            Yasmin<span>.</span>Adas
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <a class="back-link"
+           href="index.html#professional-work">
+            ← Back to Professional Work
+        </a>
+
+        <div class="eyebrow">
+            Nebryx · Professional Work
+        </div>
+
+        <h1>Fuel The Cart</h1>
+
+        <p class="hero-subtitle">
+            Turning a refuelling task into a playable
+            mathematics challenge.
+        </p>
+
+        <div class="meta">
+            <span>Game Programmer Intern</span>
+            <span>May – December 2026</span>
+            <span>Unity</span>
+            <span>C#</span>
+            <span>Mobile</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROFESSIONAL RECOMMENDATIONS -->
+
+<section class="recommendations-section"
+         aria-labelledby="recommendations-title">
+
+    <div class="container">
+
+        <h2 class="recommendations-heading"
+            id="recommendations-title">
+            RECOMMENDED BY MY TEAM
+        </h2>
+
+        <div class="recommendations-grid">
+
+            <article class="recommendation-card">
+
+                <blockquote>
+                    “Yasmin's strengths lie in (Unity)
+                    development, creative problem-solving,
+                    and the ability to work independently.”
+                </blockquote>
+
+                <footer>
+                    <span class="recommendation-name">
+                        Fatimah Dabo Pettersson
+                    </span>
+
+                    <span class="recommendation-role">
+                        CEO · Nebryx
+                    </span>
+                </footer>
+
+            </article>
+
+            <article class="recommendation-card">
+
+                <blockquote>
+                    “Yasmin gets my warmest recommendations
+                    and I would highly recommend her to anyone
+                    looking for a dedicated and skilled
+                    game programmer.”
+                </blockquote>
+
+                <footer>
+                    <span class="recommendation-name">
+                        Vilhelm Söderlund
+                    </span>
+
+                    <span class="recommendation-role">
+                        Lead Technical Designer &amp;
+                        Internship Mentor · Nebryx
+                    </span>
+                </footer>
+
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- 01 / GAMEPLAY LOOP -->
+
+<section class="content-section">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="section-kicker">
+                01 / THE GAMEPLAY LOOP
+            </div>
+
+            <h2>From Fuel to Payment</h2>
+
+            <p class="lead">
+                In Fuel The Cart, players complete a
+                three-part interaction: fill the cart
+                with the requested amount of fuel,
+                calculate the cost, and pay using
+                two crystals.
+            </p>
+        </div>
+
+        <div class="workflow">
+
+            <article class="workflow-item">
+                <span class="workflow-number">
+                    01 / FUEL
+                </span>
+
+                <h3>Fill the Cart</h3>
+
+                <p>
+                    The player pours fuel and checks
+                    the amount against a target in litres.
+                </p>
+            </article>
+
+            <article class="workflow-item">
+                <span class="workflow-number">
+                    02 / CALCULATE
+                </span>
+
+                <h3>Work Out the Price</h3>
+
+                <p>
+                    The fuel amount is multiplied by
+                    the price per litre to determine
+                    the payment.
+                </p>
+            </article>
+
+            <article class="workflow-item">
+                <span class="workflow-number">
+                    03 / PAY
+                </span>
+
+                <h3>Choose Two Crystals</h3>
+
+                <p>
+                    The player picks any two crystals
+                    whose combined values equal
+                    the required payment.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="example">
+            <span>4 litres × 6 per litre</span>
+            <strong>= 24 to pay</strong>
+        </div>
+
+    </div>
+</section>
+
+<!-- 02 / CHALLENGE AND SOLUTION -->
+
+<section class="content-section" id="challenge">
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="section-kicker">
+                02 / PROBLEM &amp; SOLUTION
+            </div>
+
+            <h2>Designing a Solvable Puzzle</h2>
+
+        </div>
+
+        <div class="two-col">
+
+            <article class="info-card">
+
+                <h3>The Challenge</h3>
+
+                <p>
+                    Every round needed to produce
+                    a new payment puzzle that was
+                    always solvable.
+
+                    The options also needed to be
+                    varied enough to encourage the
+                    player to calculate the total
+                    rather than repeatedly choose
+                    the same pair.
+                </p>
+
+            </article>
+
+            <article class="info-card">
+
+                <h3>My Approach</h3>
+
+                <p>
+                    I generated a guaranteed valid
+                    pair from the calculated total,
+                    added randomized alternatives,
+                    and shuffled all the crystals.
+
+                    I deliberately checked the sum
+                    at payment time, allowing more
+                    than one valid combination.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- 03 / RESULT -->
+
+<section class="content-section" id="result">
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="section-kicker">
+                03 / RESULT
+            </div>
+
+            <h2>A Different Puzzle Each Round</h2>
+
+            <p class="lead">
+                The resulting system connects the
+                refuelling task to a playable maths
+                exercise, with a reliable solution
+                and changing crystal values.
+            </p>
+
+        </div>
+
+        <ul class="result-list">
+
+            <li>
+                Every generated round includes at least
+                one pair that matches the required payment
+                within the configured gameplay range.
+            </li>
+
+            <li>
+                Multiple valid pairs are accepted,
+                because the calculation matters more
+                than choosing a preselected combination.
+            </li>
+
+            <li>
+                Crystal values and placement are
+                randomized between rounds.
+            </li>
+
+            <li>
+                Temporary value lists are reused between
+                rounds to avoid unnecessary allocations.
+            </li>
+
+        </ul>
+
+    </div>
+</section>
+
+<!-- 04 / GAMEPLAY VIDEO -->
+
+<section class="content-section" id="gameplay">
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="section-kicker">
+                04 / GAMEPLAY
+            </div>
+
+            <h2>See It in Action</h2>
+
+            <p class="lead">
+                Gameplay demonstration of the
+                refuelling and payment mechanics
+                in Fuel The Cart.
+            </p>
+
+        </div>
+
+        <video
+            class="gameplay-video"
+            controls
+            playsinline
+            preload="metadata"
+            aria-label="Fuel The Cart gameplay video"
+        >
+            <source
+                src="videos/ftc-gameplay.mp4"
+                type="video/mp4"
+            >
+
+            Your browser does not support HTML video.
+        </video>
+
+    </div>
+</section>
+
+<!-- 05 / C# IMPLEMENTATION -->
+
+<section class="content-section" id="code">
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="section-kicker">
+                05 / C# IMPLEMENTATION
+            </div>
+
+            <h2>
+                Procedural Payment Puzzle Generation
+            </h2>
+
+            <p class="lead">
+                These two methods generate a valid
+                crystal pair, create the remaining
+                choices, and shuffle their positions.
+
+                The comments explain the important
+                steps so the code can be understood
+                independently.
+            </p>
+
+        </div>
+
+        <div class="code-box">
+
+            <div class="code-bar">
+                <span>FuelPaymentManager.cs</span>
+                <span>Unity · C#</span>
+            </div>
+
+            <pre><code>private void GenerateCrystalValues()
+{
+    generatedCrystalValues.Clear();
+
+    // Start near half the payment to create a balanced solution pair.
+    int middle = requiredPayment / 2;
+
+    int maxOffset = Mathf.Max(1, requiredPayment / 6);
+    int offset = Random.Range(-maxOffset, maxOffset + 1);
+
+    int firstCrystalValue = Mathf.Clamp(
+        middle + offset, 1, requiredPayment - 1
+    );
+
+    // The second crystal completes the required payment.
+    int secondCrystalValue = requiredPayment - firstCrystalValue;
+
+    // Avoid two identical values in the generated solution.
+    if (firstCrystalValue == secondCrystalValue)
+    {
+        firstCrystalValue--;
+        secondCrystalValue++;
+    }
+
+    generatedCrystalValues.Add(firstCrystalValue);
+    generatedCrystalValues.Add(secondCrystalValue);
+
+    SolutionCrystalA = firstCrystalValue;
+    SolutionCrystalB = secondCrystalValue;
+
+    // Add alternative values; other correct pairs are also allowed.
+    AddDistractorCrystalValues();
+
+    // Shuffle the crystals using Fisher–Yates.
+    for (int i = generatedCrystalValues.Count - 1; i &gt; 0; i--)
+    {
+        int randomIndex = Random.Range(0, i + 1);
+
+        (generatedCrystalValues[i], generatedCrystalValues[randomIndex]) =
+            (generatedCrystalValues[randomIndex], generatedCrystalValues[i]);
+    }
+
+    AssignCrystalValues();
+}
+
+private void AddDistractorCrystalValues()
+{
+    availableCrystalValues.Clear();
+
+    // Each individual crystal must be below the payment total.
+    for (int value = 1; value &lt; requiredPayment; value++)
+    {
+        if (!generatedCrystalValues.Contains(value))
+            availableCrystalValues.Add(value);
+    }
+
+    // Fill the remaining slots with random, distinct values.
+    while (generatedCrystalValues.Count &lt; maxCrystals &amp;&amp;
+           availableCrystalValues.Count &gt; 0)
+    {
+        int index = Random.Range(0, availableCrystalValues.Count);
+
+        generatedCrystalValues.Add(availableCrystalValues[index]);
+        availableCrystalValues.RemoveAt(index);
+    }
+}</code></pre>
+
+        </div>
+
+        <p class="code-caption">
+            An excerpt from my implementation.
+            Comments and formatting have been
+            adjusted for readability; the logic
+            remains unchanged.
+        </p>
+
+    </div>
+</section>
+
+<!-- CONCLUSION -->
+
+<section class="content-section">
+    <div class="container">
+
+        <div class="conclusion">
+
+            <div class="section-kicker">
+                WHAT THIS PROJECT DEMONSTRATES
+            </div>
+
+            <h2>
+                Gameplay Logic With Player Experience in Mind
+            </h2>
+
+            <p>
+                The payment system shows how I translated
+                an educational gameplay requirement into
+                concrete rules, handled randomness without
+                losing solvability, and connected the result
+                to the player's actions in the game.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PREVIOUS AND NEXT PROJECTS -->
+
+<section class="project-navigation-section">
+    <div class="container">
+
+        <nav class="project-navigation-grid"
+             aria-label="Project navigation">
+
+            <a href="okrhamscreation.html"
+               class="project-navigation-link previous">
+
+                <span class="project-navigation-arrow"
+                      aria-hidden="true">←</span>
+
+                <div>
+                    <span class="project-navigation-label">
+                        PREVIOUS PROJECT
+                    </span>
+                    <strong>Ok'Rhams Creation</strong>
+                </div>
+
+            </a>
+
+            <a href="suboptimal.html"
+               class="project-navigation-link next">
+
+                <div>
+                    <span class="project-navigation-label">
+                        NEXT PROJECT
+                    </span>
+                    <strong>SUBOPTIMAL</strong>
+                </div>
+
+                <span class="project-navigation-arrow"
+                      aria-hidden="true">→</span>
+
+            </a>
+
+        </nav>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <div class="container footer-inner">
+
+        <span>
+            Yasmin Adas · Game Programmer
+        </span>
+
+        <a href="index.html#projects">
+            Back to Projects ↑
+        </a>
+
+    </div>
+</footer>
+
+</body>
+</html>

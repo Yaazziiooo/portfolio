@@ -108,20 +108,43 @@ main {
 }
 
 #home .hero-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    gap: 19px;
     margin-top: 29px;
+    max-width: 550px;
 }
 
-.hero-tech span {
-    padding: 7px 13px;
+#home .hero-skill-label {
+    margin: 0 0 10px;
+    color: var(--home-accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+#home .hero-skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#home .hero-skill-grid span {
+    padding: 10px 13px;
     border: 1px solid var(--home-line);
     border-radius: 6px;
     background: var(--home-panel);
-    color: #c8d6cb;
+    color: #e4eee6;
     font-size: 12px;
     font-weight: 700;
+}
+
+#home .hero-skill-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    color: #c8d6cb;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 /* HERO LINKS */
@@ -398,6 +421,91 @@ main {
     line-height: 1.7;
 }
 
+/* PROJECT CATEGORIES – professional experience comes first */
+
+.project-category + .project-category {
+    margin-top: 85px;
+}
+
+.project-category > .section-heading {
+    margin-bottom: 32px;
+}
+
+.project-card.professional .nebryx-art {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    min-height: 350px;
+    height: 100%;
+    padding: 45px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 65% 35%,
+            rgba(184,237,128,.23),
+            transparent 43%
+        ),
+        linear-gradient(
+            135deg,
+            #1a332d,
+            #0d181b 60%,
+            #11141b
+        );
+}
+
+.project-card.professional .nebryx-art::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 2px solid rgba(184,237,128,.14);
+    border-radius: 50%;
+    top: 32px;
+    right: -25px;
+    box-shadow:
+        0 0 0 30px rgba(184,237,128,.035),
+        0 0 0 65px rgba(184,237,128,.025);
+}
+
+.nebryx-art .work-mark {
+    position: relative;
+    display: block;
+    color: var(--home-accent);
+    font-size: 13px;
+    letter-spacing: .16em;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.nebryx-art .work-name {
+    position: relative;
+    margin-top: 17px;
+    color: var(--home-text);
+    font-weight: 850;
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: 1.05;
+    letter-spacing: -.065em;
+}
+
+.nebryx-art .work-caption {
+    position: relative;
+    margin-top: 15px;
+    color: #b6c9bf;
+    font-size: 15px;
+}
+
+@media (max-width: 700px) {
+    .project-category + .project-category {
+        margin-top: 62px;
+    }
+
+    .project-card.professional .nebryx-art {
+        min-height: 265px;
+        padding: 28px;
+    }
+}
+
 /* LOST TRACKS PLACEHOLDER */
 
 .project-placeholder {
@@ -607,6 +715,12 @@ button:focus-visible {
     }
 }
 
+@media (max-width: 420px) {
+    #home .hero-skill-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .project-card,
     .project-image,
@@ -652,15 +766,29 @@ button:focus-visible {
 
             <p class="hero-description">
                 I love bringing game ideas to life, figuring out
-                how things work and making them work even better.
+                how things work, and making them work even better.
             </p>
 
             <div class="hero-tech">
-                <span>GAMEPLAY PROGRAMMING</span>
-                <span>C++</span>
-                <span>C#</span>
-                <span>UNREAL ENGINE</span>
-                <span>UNITY</span>
+                <div>
+                    <p class="hero-skill-label">CORE SKILLS</p>
+
+                    <div class="hero-skill-grid">
+                        <span>GAMEPLAY SYSTEMS</span>
+                        <span>AI PROGRAMMING</span>
+                        <span>MOBILE GAMEPLAY</span>
+                        <span>UI &amp; INPUT SYSTEMS</span>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="hero-skill-label">TECHNOLOGIES</p>
+
+                    <div class="hero-skill-grid">
+                        <span>UNITY · C#</span>
+                        <span>UNREAL ENGINE 5 · C++</span>
+                    </div>
+                </div>
             </div>
 
             <div class="hero-actions">
@@ -694,290 +822,417 @@ button:focus-visible {
 
 <section id="projects">
 
-    <div class="section-heading">
-        <p class="section-label">PROJECTS</p>
+    <!-- PROFESSIONAL EXPERIENCE -->
 
-        <h2>Games I've Worked On</h2>
+    <div class="project-category" id="professional-work">
 
-        <p class="section-description">
-            A mix of team projects and a solo game
-            from my time at Futuregames.
-        </p>
-    </div>
+        <div class="section-heading">
+            <p class="section-label">
+                01 / PROFESSIONAL WORK
+            </p>
 
-    <div class="projects-grid">
+            <h2>Professional Experience</h2>
 
-        <!-- SUBOPTIMAL -->
+            <p class="section-description">
+                Gameplay programming during my internship at Nebryx,
+                working on a Unity mobile game.
+            </p>
+        </div>
 
-        <article class="project-card featured">
-            <a class="project-card-link" href="suboptimal.html">
+        <div class="projects-grid">
 
-                <div class="project-media">
-                    <img
-                        src="images/suboptimal.jpg"
-                        alt="SUBOPTIMAL artwork"
-                        class="project-image"
-                        loading="lazy"
-                    >
-                </div>
+            <!-- NEBRYX -->
 
-                <div class="project-info">
+            <article class="project-card featured professional">
+                <a class="project-card-link" href="nebryx.html">
 
-                    <span class="featured-label">
-                        FEATURED PROJECT
-                    </span>
+                    <div class="project-media">
+                        <div
+                            class="nebryx-art"
+                            aria-label="Fuel The Cart project title artwork"
+                        >
+                            <span class="work-mark">
+                                NEBRYX · UNITY MOBILE
+                            </span>
 
-                    <h3>SUBOPTIMAL</h3>
+                            <strong class="work-name">
+                                Fuel The Cart
+                            </strong>
 
-                    <div class="project-details">
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            Team of 8
-                        </span>
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            4 weeks
-                        </span>
-                    </div>
-
-                    <div class="project-technologies">
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            Unreal Engine 5
-                        </span>
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            C++
-                        </span>
-                    </div>
-
-                    <p class="featured-description">
-                        I programmed enemy AI and underwater
-                        hazards in C++, including the shark's
-                        state machine and multiplayer behavior.
-                    </p>
-
-                    <span class="award">
-                        ★ Winner – Best Co-op / Multiplayer Game
-                        · Futuregames Awards 2026
-                    </span>
-
-                    <span class="award">
-                        Nominated – Best Technology
-                        · Swedish Game Awards, New Talent 2026
-                    </span>
-
-                    <span class="project-arrow" aria-hidden="true">
-                        ↗
-                    </span>
-                </div>
-
-            </a>
-        </article>
-
-        <!-- LOST TRACKS -->
-
-        <article class="project-card">
-            <a class="project-card-link" href="losttracks.html">
-
-                <div class="project-media">
-                    <div class="project-image project-placeholder losttracks">
-                        <div class="placeholder-content">
-                            <span>UNITY · C#</span>
-                            <strong>Lost Tracks</strong>
-                            <span>
-                                Quests · Inventory · Minigames
+                            <span class="work-caption">
+                                Fuel · Calculate · Pay
                             </span>
                         </div>
                     </div>
-                </div>
 
-                <div class="project-info">
+                    <div class="project-info">
 
-                    <h3>Lost Tracks</h3>
-
-                    <div class="project-details">
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            Solo project
+                        <span class="featured-label">
+                            PROFESSIONAL EXPERIENCE
                         </span>
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            10 weeks
+
+                        <h3>Nebryx</h3>
+
+                        <div class="project-details">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Game Programmer Intern
+                            </span>
+
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                May – Dec 2026
+                            </span>
+                        </div>
+
+                        <div class="project-technologies">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Unity
+                            </span>
+
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                C#
+                            </span>
+
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Mobile
+                            </span>
+                        </div>
+
+                        <p class="featured-description">
+                            Developed gameplay features for Fuel The Cart,
+                            including a procedural payment puzzle that
+                            connects the fuel amount to a playable maths
+                            challenge. Explore the challenge,
+                            implementation and result.
+                        </p>
+
+                        <span class="project-arrow" aria-hidden="true">
+                            ↗
                         </span>
+
                     </div>
 
-                    <div class="project-technologies">
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            Unity
-                        </span>
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            C#
-                        </span>
+                </a>
+            </article>
+
+        </div>
+    </div>
+
+    <!-- SCHOOL AND PERSONAL PROJECTS -->
+
+    <div class="project-category" id="school-personal-work">
+
+        <div class="section-heading">
+            <p class="section-label">
+                02 / SCHOOL &amp; PERSONAL PROJECTS
+            </p>
+
+            <h2>School &amp; Personal Projects</h2>
+
+            <p class="section-description">
+                Collaborative games and a solo project
+                from my time at Futuregames.
+            </p>
+        </div>
+
+        <div class="projects-grid">
+
+            <!-- SUBOPTIMAL -->
+
+            <article class="project-card featured">
+                <a class="project-card-link" href="suboptimal.html">
+
+                    <div class="project-media">
+                        <img
+                            src="images/suboptimal.jpg"
+                            alt="SUBOPTIMAL artwork"
+                            class="project-image"
+                            loading="lazy"
+                        >
                     </div>
 
-                    <span class="project-arrow" aria-hidden="true">
-                        ↗
-                    </span>
-                </div>
+                    <div class="project-info">
 
-            </a>
-        </article>
-
-        <!-- THE LAST FLAME -->
-
-        <article class="project-card">
-            <a class="project-card-link" href="thelastflame.html">
-
-                <div class="project-media">
-                    <img
-                        src="images/thelastflame.png"
-                        alt="The Last Flame artwork"
-                        class="project-image"
-                        loading="lazy"
-                    >
-                </div>
-
-                <div class="project-info">
-
-                    <h3>The Last Flame</h3>
-
-                    <div class="project-details">
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            Team of 14
+                        <span class="featured-label">
+                            FEATURED PROJECT
                         </span>
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            3 weeks
+
+                        <h3>SUBOPTIMAL</h3>
+
+                        <div class="project-details">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Team of 8
+                            </span>
+
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                4 weeks
+                            </span>
+                        </div>
+
+                        <div class="project-technologies">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Unreal Engine 5
+                            </span>
+
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                C++
+                            </span>
+                        </div>
+
+                        <p class="featured-description">
+                            I programmed enemy AI and underwater
+                            hazards in C++, including the shark's
+                            state machine and multiplayer behavior.
+                        </p>
+
+                        <span class="award">
+                            ★ Winner – Best Co-op / Multiplayer Game
+                            · Futuregames Awards 2026
                         </span>
+
+                        <span class="award">
+                            Nominated – Best Technology
+                            · Swedish Game Awards, New Talent 2026
+                        </span>
+
+                        <span class="project-arrow" aria-hidden="true">
+                            ↗
+                        </span>
+
                     </div>
 
-                    <div class="project-technologies">
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            Unity
-                        </span>
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            C#
-                        </span>
+                </a>
+            </article>
+
+            <!-- LOST TRACKS -->
+
+            <article class="project-card">
+                <a class="project-card-link" href="losttracks.html">
+
+                    <div class="project-media">
+                        <div class="project-image project-placeholder losttracks">
+                            <div class="placeholder-content">
+
+                                <span>UNITY · C#</span>
+
+                                <strong>Lost Tracks</strong>
+
+                                <span>
+                                    Quests · Inventory · Minigames
+                                </span>
+
+                            </div>
+                        </div>
                     </div>
 
-                    <span class="award">
-                        Nominated – Best Narrative
-                    </span>
+                    <div class="project-info">
 
-                    <span class="project-arrow" aria-hidden="true">
-                        ↗
-                    </span>
-                </div>
+                        <h3>Lost Tracks</h3>
 
-            </a>
-        </article>
+                        <div class="project-details">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Solo project
+                            </span>
 
-        <!-- RATATOSK -->
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                10 weeks
+                            </span>
+                        </div>
 
-        <article class="project-card">
-            <a class="project-card-link" href="ratatosk.html">
+                        <div class="project-technologies">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Unity
+                            </span>
 
-                <div class="project-media">
-                    <img
-                        src="images/ratatosk.jpg"
-                        alt="Ratatosk artwork"
-                        class="project-image"
-                        loading="lazy"
-                    >
-                </div>
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                C#
+                            </span>
+                        </div>
 
-                <div class="project-info">
-
-                    <h3>Ratatosk</h3>
-
-                    <div class="project-details">
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            Team of 9
+                        <span class="project-arrow" aria-hidden="true">
+                            ↗
                         </span>
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            3 weeks
-                        </span>
+
                     </div>
 
-                    <div class="project-technologies">
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            Unity
-                        </span>
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            C#
-                        </span>
+                </a>
+            </article>
+
+            <!-- THE LAST FLAME -->
+
+            <article class="project-card">
+                <a class="project-card-link" href="thelastflame.html">
+
+                    <div class="project-media">
+                        <img
+                            src="images/thelastflame.png"
+                            alt="The Last Flame artwork"
+                            class="project-image"
+                            loading="lazy"
+                        >
                     </div>
 
-                    <span class="project-arrow" aria-hidden="true">
-                        ↗
-                    </span>
-                </div>
+                    <div class="project-info">
 
-            </a>
-        </article>
+                        <h3>The Last Flame</h3>
 
-        <!-- OK'RHAMS CREATION -->
+                        <div class="project-details">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Team of 14
+                            </span>
 
-        <article class="project-card">
-            <a class="project-card-link" href="okrhamscreation.html">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                3 weeks
+                            </span>
+                        </div>
 
-                <div class="project-media">
-                    <img
-                        src="images/okrhamscreation.webp"
-                        alt="Ok'Rhams Creation artwork"
-                        class="project-image"
-                        loading="lazy"
-                    >
-                </div>
+                        <div class="project-technologies">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Unity
+                            </span>
 
-                <div class="project-info">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                C#
+                            </span>
+                        </div>
 
-                    <h3>Ok'Rhams Creation</h3>
-
-                    <div class="project-details">
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            Team of 18
+                        <span class="award">
+                            Nominated – Best Narrative
                         </span>
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            7 weeks
+
+                        <span class="project-arrow" aria-hidden="true">
+                            ↗
                         </span>
+
                     </div>
 
-                    <div class="project-technologies">
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            Unreal Engine 5
-                        </span>
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            C++
-                        </span>
-                        <span class="detail-item">
-                            <span class="detail-dot">•</span>
-                            Blueprints
-                        </span>
+                </a>
+            </article>
+
+            <!-- RATATOSK -->
+
+            <article class="project-card">
+                <a class="project-card-link" href="ratatosk.html">
+
+                    <div class="project-media">
+                        <img
+                            src="images/ratatosk.jpg"
+                            alt="Ratatosk artwork"
+                            class="project-image"
+                            loading="lazy"
+                        >
                     </div>
 
-                    <span class="project-arrow" aria-hidden="true">
-                        ↗
-                    </span>
-                </div>
+                    <div class="project-info">
 
-            </a>
-        </article>
+                        <h3>Ratatosk</h3>
 
+                        <div class="project-details">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Team of 9
+                            </span>
+
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                3 weeks
+                            </span>
+                        </div>
+
+                        <div class="project-technologies">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Unity
+                            </span>
+
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                C#
+                            </span>
+                        </div>
+
+                        <span class="project-arrow" aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </div>
+
+                </a>
+            </article>
+
+            <!-- OK'RHAMS CREATION -->
+
+            <article class="project-card">
+                <a class="project-card-link" href="okrhamscreation.html">
+
+                    <div class="project-media">
+                        <img
+                            src="images/okrhamscreation.webp"
+                            alt="Ok'Rhams Creation artwork"
+                            class="project-image"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="project-info">
+
+                        <h3>Ok'Rhams Creation</h3>
+
+                        <div class="project-details">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Team of 18
+                            </span>
+
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                7 weeks
+                            </span>
+                        </div>
+
+                        <div class="project-technologies">
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Unreal Engine 5
+                            </span>
+
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                C++
+                            </span>
+
+                            <span class="detail-item">
+                                <span class="detail-dot">•</span>
+                                Blueprints
+                            </span>
+                        </div>
+
+                        <span class="project-arrow" aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </div>
+
+                </a>
+            </article>
+
+        </div>
     </div>
 </section>
 
