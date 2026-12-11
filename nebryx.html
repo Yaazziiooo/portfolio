@@ -9,7 +9,6 @@
       content="Fuel The Cart – gameplay programming during Yasmin Adas's internship at Nebryx. Procedural puzzle generation in Unity and C#.">
 
 <title>Fuel The Cart | Nebryx – Yasmin Adas</title>
-
 <style>
 :root {
     --bg: #0c0f10;
@@ -434,6 +433,63 @@ main section.content-section {
     font-size: 13px;
 }
 
+/* COLLAPSIBLE CODE VIEWERS – MATCH SUBOPTIMAL */
+
+.code-disclosure {
+    min-width: 0;
+    border: 1px solid #536a56;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--panel);
+}
+
+.code-disclosure summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 26px;
+    color: var(--accent);
+    background: #203029;
+    cursor: pointer;
+    list-style: none;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.code-disclosure summary::-webkit-details-marker {
+    display: none;
+}
+
+.code-disclosure summary::after {
+    content: "+";
+    font-size: 25px;
+    line-height: 1;
+}
+
+.code-disclosure[open] summary::after {
+    content: "−";
+}
+
+.code-disclosure summary:hover {
+    background: #2b4032;
+}
+
+.code-disclosure summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -4px;
+}
+
+.code-disclosure .code-box {
+    border: 0;
+    border-radius: 0;
+}
+
+.code-disclosure .code-box pre {
+    width: 100%;
+    overflow-x: auto;
+    background: #0b1010;
+}
+
 /* CONCLUSION */
 
 .conclusion {
@@ -589,6 +645,10 @@ a:focus-visible {
     .code-box pre {
         padding: 17px;
     }
+
+    .code-disclosure summary {
+        padding: 17px;
+    }
 }
 
 @media (max-width: 650px) {
@@ -610,6 +670,7 @@ a:focus-visible {
         transition: none;
     }
 }
+
 </style>
 </head>
 
@@ -694,7 +755,6 @@ a:focus-visible {
                     <span class="recommendation-name">
                         Fatimah Dabo Pettersson
                     </span>
-
                     <span class="recommendation-role">
                         CEO · Nebryx
                     </span>
@@ -742,11 +802,12 @@ a:focus-visible {
             <h2>From Fuel to Payment</h2>
 
             <p class="lead">
-                In Fuel The Cart, players complete a
-                three-part interaction: fill the cart
-                with the requested amount of fuel,
-                calculate the cost, and pay using
-                two crystals.
+                As a gameplay programmer on Fuel The Cart, I worked on
+                connecting the refuelling and payment systems into one
+                continuous gameplay challenge. Each round generates a
+                fuel target, validates the player's input and uses the
+                target amount to calculate a new mathematics-based
+                payment puzzle.
             </p>
         </div>
 
@@ -757,11 +818,14 @@ a:focus-visible {
                     01 / FUEL
                 </span>
 
-                <h3>Fill the Cart</h3>
+                <h3>Track and Validate Fuel</h3>
 
                 <p>
-                    The player pours fuel and checks
-                    the amount against a target in litres.
+                    The system generates a target amount based on
+                    difficulty settings. It tracks the fuel poured
+                    by the player, animates the fuel meter separately
+                    and validates the result against a configurable
+                    tolerance before completing the phase.
                 </p>
             </article>
 
@@ -770,12 +834,13 @@ a:focus-visible {
                     02 / CALCULATE
                 </span>
 
-                <h3>Work Out the Price</h3>
+                <h3>Connect Fuel to Payment</h3>
 
                 <p>
-                    The fuel amount is multiplied by
-                    the price per litre to determine
-                    the payment.
+                    The payment system retrieves the target litres
+                    from the fuel phase and the price per litre from
+                    the equation system. These values determine the
+                    required payment and are displayed to the player.
                 </p>
             </article>
 
@@ -784,12 +849,14 @@ a:focus-visible {
                     03 / PAY
                 </span>
 
-                <h3>Choose Two Crystals</h3>
+                <h3>Generate and Validate the Puzzle</h3>
 
                 <p>
-                    The player picks any two crystals
-                    whose combined values equal
-                    the required payment.
+                    The calculated total is used to generate a
+                    randomized set of crystals with at least one
+                    valid solution. Players choose two crystals
+                    and the system evaluates their combined value
+                    rather than requiring one predetermined pair.
                 </p>
             </article>
 
@@ -828,7 +895,6 @@ a:focus-visible {
                     Every round needed to produce
                     a new payment puzzle that was
                     always solvable.
-
                     The options also needed to be
                     varied enough to encourage the
                     player to calculate the total
@@ -879,7 +945,6 @@ a:focus-visible {
                 exercise, with a reliable solution
                 and changing crystal values.
             </p>
-
         </div>
 
         <ul class="result-list">
@@ -917,7 +982,6 @@ a:focus-visible {
     <div class="container">
 
         <div class="section-head">
-
             <div class="section-kicker">
                 04 / GAMEPLAY
             </div>
@@ -954,7 +1018,6 @@ a:focus-visible {
 
 <section class="content-section" id="code">
     <div class="container">
-
         <div class="section-head">
 
             <div class="section-kicker">
@@ -966,28 +1029,110 @@ a:focus-visible {
             </h2>
 
             <p class="lead">
-                These two methods generate a valid
-                crystal pair, create the remaining
-                choices, and shuffle their positions.
-
-                The comments explain the important
-                steps so the code can be understood
-                independently.
+                The payment phase connects the fuel target and the
+                price per litre before generating a solvable crystal
+                puzzle. These examples show how the gameplay systems
+                exchange information and how the payment choices
+                are generated.
             </p>
 
         </div>
 
-        <div class="code-box">
+        <!-- FUEL TO PAYMENT -->
 
-            <div class="code-bar">
-                <span>FuelPaymentManager.cs</span>
-                <span>Unity · C#</span>
+        <h3>Connecting Fuel to Payment</h3>
+
+        <p class="code-intro">
+            The payment system reads the target litres from
+            FuelPhaseManager and the price per litre from
+            FuelEquationManager. It calculates the required
+            total before generating the crystal values.
+            The same amount is then used to validate
+            the player's payment.
+        </p>
+
+        <details class="code-disclosure">
+            <summary>View Fuel to Payment C# Code</summary>
+
+            <div class="code-box">
+
+                <div class="code-bar">
+                    <span>FuelPaymentManager.cs · Phase Integration</span>
+                    <span>Unity · C#</span>
+                </div>
+
+                <pre><code>// Calculate the required payment using data from both phases.
+public void GeneratePayment()
+{
+    // Reuse the price selected during the equation phase.
+    int pricePerLiter = fuelEquationManager.PricePerLiter;
+
+    // The payment is based on the round's target litres.
+    requiredPayment =
+        fuelPhaseManager.TargetLiters * pricePerLiter;
+
+    // Display the calculation on the 3D payment sign.
+    if (paymentSignText != null)
+    {
+        paymentSignText.text = Loc.Format(
+            "fuelthecart.paymentsign",
+            fuelPhaseManager.TargetLiters,
+            pricePerLiter
+        );
+    }
+}
+
+// Prepare the payment puzzle when the payment phase begins.
+public void StartPaymentPhase()
+{
+    GeneratePayment();
+    GenerateCrystalValues();
+
+    IsPhaseActive = true;
+    paymentAttempted = false;
+
+    fuelTheCartManager.NotifyEquationShown();
+}</code></pre>
+
             </div>
+        </details>
 
-            <pre><code>private void GenerateCrystalValues()
+        <p class="code-caption">
+            An excerpt from FuelPaymentManager.cs showing
+            how the payment system uses the target litres
+            and price per litre from the preceding phases.
+            Comments and formatting have been adjusted
+            for readability.
+        </p>
+
+        <!-- CRYSTAL GENERATION -->
+
+        <h3 style="margin-top: 44px;">
+            Procedural Crystal Generation
+        </h3>
+
+        <p class="code-intro">
+            These two methods generate a valid
+            crystal pair, create the remaining
+            choices and shuffle their positions.
+            The comments explain the important
+            steps so the code can be understood
+            independently.
+        </p>
+
+        <details class="code-disclosure">
+            <summary>View Crystal Generation C# Code</summary>
+
+            <div class="code-box">
+
+                <div class="code-bar">
+                    <span>FuelPaymentManager.cs</span>
+                    <span>Unity · C#</span>
+                </div>
+
+                <pre><code>private void GenerateCrystalValues()
 {
     generatedCrystalValues.Clear();
-
     // Start near half the payment to create a balanced solution pair.
     int middle = requiredPayment / 2;
 
@@ -1000,7 +1145,6 @@ a:focus-visible {
 
     // The second crystal completes the required payment.
     int secondCrystalValue = requiredPayment - firstCrystalValue;
-
     // Avoid two identical values in the generated solution.
     if (firstCrystalValue == secondCrystalValue)
     {
@@ -1016,7 +1160,6 @@ a:focus-visible {
 
     // Add alternative values; other correct pairs are also allowed.
     AddDistractorCrystalValues();
-
     // Shuffle the crystals using Fisher–Yates.
     for (int i = generatedCrystalValues.Count - 1; i &gt; 0; i--)
     {
@@ -1032,7 +1175,6 @@ a:focus-visible {
 private void AddDistractorCrystalValues()
 {
     availableCrystalValues.Clear();
-
     // Each individual crystal must be below the payment total.
     for (int value = 1; value &lt; requiredPayment; value++)
     {
@@ -1045,13 +1187,13 @@ private void AddDistractorCrystalValues()
            availableCrystalValues.Count &gt; 0)
     {
         int index = Random.Range(0, availableCrystalValues.Count);
-
         generatedCrystalValues.Add(availableCrystalValues[index]);
         availableCrystalValues.RemoveAt(index);
     }
 }</code></pre>
 
-        </div>
+            </div>
+        </details>
 
         <p class="code-caption">
             An excerpt from my implementation.
@@ -1067,7 +1209,6 @@ private void AddDistractorCrystalValues()
 
 <section class="content-section">
     <div class="container">
-
         <div class="conclusion">
 
             <div class="section-kicker">
